@@ -1,0 +1,32 @@
+{
+  "name": "tunedrop-windows",
+  "productName": "TuneDrop",
+  "version": "3.0.0",
+  "description": "TuneDrop — Audiophile Turntable Audio & Video Downloader and Precision Clipper",
+  "author": "TuneDrop Studio",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev:renderer": "vite",
+    "build:renderer": "vite build",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build": "npm run build:renderer && npm run build:electron",
+    "start": "npm run build && electron .",
+    "pack:win": "npm run build && electron-builder --win nsis portable --x64"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^34.3.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.2",
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "resedit": "^1.7.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

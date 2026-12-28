@@ -1,0 +1,25 @@
+# macOS & OS artifacts
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+
+# Swift / macOS builds & bundled binary engines
+macos/.build/
+macos/.swiftpm/
+macos/build/
+macos/Resources/bin/
+
+# Node / Electron / Windows builds & bundled binary engines
+windows/node_modules/
+windows/dist/
+windows/dist-electron/
+windows/release/
+windows/resources/bin/
+
+# Logs & local user state
+*.log
+npm-debug.log*
+.env
+.env.local

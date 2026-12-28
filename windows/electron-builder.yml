@@ -1,0 +1,51 @@
+appId: com.tunedrop.studio
+productName: TuneDrop
+copyright: Copyright © 2026 TuneDrop Studio
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - build/icon.png
+  - build/icon.ico
+  - package.json
+
+asar: true
+
+afterPack: ./scripts/after-pack.cjs
+
+win:
+  icon: build/icon.ico
+  signAndEditExecutable: false
+  extraResources:
+    - from: resources/bin/win
+      to: bin
+      filter:
+        - "**/*"
+        - "!.DS_Store"
+        - "!README*"
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: TuneDrop
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  artifactName: TuneDrop-${version}-Setup.exe
+  deleteAppDataOnUninstall: false
+
+portable:
+  artifactName: TuneDrop-${version}-Portable.exe
